@@ -1,0 +1,17 @@
+title: WSUS HTTPS Client Adding Local User
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_wsus_client:
+    RemotePort: 8531
+    InitiatingProcessFileName: 'svchost.exe'
+    InitiatingProcessCommandLine|contains: 'wuauserv'
+  selection_user_event:
+    EventID:
+      - 4720 # A user account was created
+      - 4732 # A member was added to a security-enabled local group
+  condition: selection_wsus_client and selection_user_event
+level: high
+description: https://blog.digitrace.de/2026/01/using-adcs-to-attack-https-enabled-wsus-clients/
+author: Steven Lim
